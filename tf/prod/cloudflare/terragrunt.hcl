@@ -7,14 +7,12 @@ terraform {
 }
 
 inputs = {
-  primary_domain = "ralleta.com.au"
+  primary_domain = "ralleta.com"
   primary_record_values = [
-    "198.185.159.144"
-    , "198.185.159.145"
-    , "198.49.23.144"
-    , "198.49.23.145"
+    "185.230.63.107"
   ]
-  redirect_domains = ["ralleta.com", "ralleta.au"]
+  primary_record_proxied = false
+  redirect_domains = ["ralleta.com.au", "ralleta.au"]
 
   mx_records = [
     { priority = 1, content = "aspmx.l.google.com" },

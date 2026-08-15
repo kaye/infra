@@ -9,6 +9,7 @@ data "cloudflare_zone" "this" {
 }
 
 resource "cloudflare_record" "primary" {
+  allow_overwrite = true
   for_each = toset(var.primary_record_values)
   zone_id  = data.cloudflare_zone.this[var.primary_domain].id
   name     = "@"
@@ -19,6 +20,7 @@ resource "cloudflare_record" "primary" {
 }
 
 resource "cloudflare_record" "mx" {
+  allow_overwrite = true
   for_each = {
     for pair in setproduct(local.all_domains, var.mx_records) :
     "${pair[0]}/${pair[1].priority}-${pair[1].content}" => pair
@@ -44,6 +46,7 @@ resource "cloudflare_record" "spf" {
 # domains -- the redirect ruleset below only fires for requests that actually
 # reach Cloudflare.
 resource "cloudflare_record" "redirect_cname" {
+  allow_overwrite = true
   for_each = { for pair in local.redirect_hosts : "${pair[0]}/${pair[1]}" => pair }
   zone_id  = data.cloudflare_zone.this[each.value[0]].id
   name     = each.value[1]
