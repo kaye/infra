@@ -12,3 +12,8 @@ output "redirect_ruleset_ids" {
   description = "Redirect ruleset ID for each redirect domain, keyed by domain name."
   value       = { for domain, ruleset in cloudflare_ruleset.redirect : domain => ruleset.id }
 }
+
+output "dkim_record_ids" {
+  description = "DKIM TXT record ID, keyed by \"domain/selector\"."
+  value       = { for k, r in cloudflare_record.dkim : k => r.id }
+}

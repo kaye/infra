@@ -1,6 +1,13 @@
 locals {
   all_domains    = toset(concat([var.primary_domain], var.redirect_domains))
   redirect_hosts = setproduct(var.redirect_domains, ["@", "www"])
+
+  # Flatten { domain => [{selector, value}] } into one entry per record.
+  dkim_records = merge([
+    for domain, keys in var.dkim_records : {
+      for k in keys : "${domain}/${k.selector}" => merge(k, { domain = domain })
+    }
+  ]...)
 }
 
 data "cloudflare_zone" "this" {
@@ -10,13 +17,13 @@ data "cloudflare_zone" "this" {
 
 resource "cloudflare_record" "primary" {
   allow_overwrite = true
-  for_each = toset(var.primary_record_values)
-  zone_id  = data.cloudflare_zone.this[var.primary_domain].id
-  name     = "@"
-  type     = "A"
-  content  = each.value
-  ttl      = 1
-  proxied  = var.primary_record_proxied
+  for_each        = toset(var.primary_record_values)
+  zone_id         = data.cloudflare_zone.this[var.primary_domain].id
+  name            = "@"
+  type            = "A"
+  content         = each.value
+  ttl             = 1
+  proxied         = var.primary_record_proxied
 }
 
 resource "cloudflare_record" "mx" {
@@ -38,7 +45,18 @@ resource "cloudflare_record" "spf" {
   zone_id  = data.cloudflare_zone.this[each.key].id
   name     = "@"
   type     = "TXT"
-  content  = "v=spf1 ${join(" ", [for i in var.spf_includes : "include:${i}"])} ~all"
+  content  = "\"v=spf1 ${join(" ", [for i in var.spf_includes : "include:${i}"])} ~all\""
+  ttl      = 3600
+}
+
+# DKIM public keys. TXT strings are capped at 255 chars, so long keys
+# (e.g. 2048-bit RSA) are split into multiple quoted strings.
+resource "cloudflare_record" "dkim" {
+  for_each = local.dkim_records
+  zone_id  = data.cloudflare_zone.this[each.value.domain].id
+  name     = "${each.value.selector}._domainkey"
+  type     = "TXT"
+  content  = join(" ", [for c in regexall(".{1,255}", each.value.value) : "\"${c}\""])
   ttl      = 3600
 }
 
@@ -47,13 +65,13 @@ resource "cloudflare_record" "spf" {
 # reach Cloudflare.
 resource "cloudflare_record" "redirect_cname" {
   allow_overwrite = true
-  for_each = { for pair in local.redirect_hosts : "${pair[0]}/${pair[1]}" => pair }
-  zone_id  = data.cloudflare_zone.this[each.value[0]].id
-  name     = each.value[1]
-  type     = "CNAME"
-  content  = var.primary_domain
-  ttl      = 1
-  proxied  = true
+  for_each        = { for pair in local.redirect_hosts : "${pair[0]}/${pair[1]}" => pair }
+  zone_id         = data.cloudflare_zone.this[each.value[0]].id
+  name            = each.value[1]
+  type            = "CNAME"
+  content         = var.primary_domain
+  ttl             = 1
+  proxied         = true
 }
 
 resource "cloudflare_ruleset" "redirect" {

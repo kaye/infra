@@ -12,7 +12,7 @@ inputs = {
     "185.230.63.107"
   ]
   primary_record_proxied = false
-  redirect_domains = ["ralleta.com.au", "ralleta.au"]
+  redirect_domains       = ["ralleta.com.au", "ralleta.au"]
 
   mx_records = [
     { priority = 1, content = "aspmx.l.google.com" },
@@ -22,4 +22,11 @@ inputs = {
     { priority = 10, content = "alt4.aspmx.l.google.com" },
   ]
   spf_includes = ["_spf.google.com"]
+
+  # DKIM per domain -- generate a key for each in Google Admin.
+  dkim_records = {
+    # "ralleta.com" = [{ selector = "google", value = "v=DKIM1; k=rsa; p=..." }]
+    # "ralleta.com.au" = [{ selector = "google", value = "v=DKIM1; k=rsa; p=..." }]
+    # "ralleta.au" = [{ selector = "google", value = "v=DKIM1; k=rsa; p=..." }]
+  }
 }
