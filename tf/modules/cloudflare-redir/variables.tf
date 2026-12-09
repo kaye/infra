@@ -39,3 +39,17 @@ variable "redirect_status_code" {
   type        = number
   default     = 301
 }
+
+variable "dkim_records" {
+  description = "DKIM keys per domain (primary or redirect), keyed by domain name. Each domain needs its own key, e.g. from Google Admin > Gmail > Authenticate email."
+  type = map(list(object({
+    selector = string
+    value    = string # e.g. "v=DKIM1; k=rsa; p=MIIBIjAN..."
+  })))
+  default = {}
+
+  validation {
+    condition     = alltrue([for d in keys(var.dkim_records) : contains(concat([var.primary_domain], var.redirect_domains), d)])
+    error_message = "dkim_records keys must be var.primary_domain or one of var.redirect_domains."
+  }
+}
