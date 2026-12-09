@@ -2,9 +2,9 @@ remote_state {
   backend = "azurerm"
 
   config = {
-    resource_group_name  = "${get_env("TG_AZURE_RESOURCE_GROUP")}"
-    storage_account_name = "${get_env("TG_AZURE_STORAGE_ACCOUNT")}"
-    container_name       = "${get_env("TG_AZURE_CONTAINER_NAME")}"
+    resource_group_name  = "${get_env("TF_VAR_resource_group_name")}"
+    storage_account_name = "${get_env("TF_VAR_storage_account_name")}"
+    container_name       = "${get_env("TF_VAR_container_name")}"
     key                  = "${path_relative_to_include()}/terraform.tfstate"
   }
 }
@@ -15,9 +15,9 @@ generate "backend" {
   contents  = <<EOF
 terraform {
   backend "azurerm" {
-    resource_group_name  = "${get_env("TG_AZURE_RESOURCE_GROUP")}"
-    storage_account_name = "${get_env("TG_AZURE_STORAGE_ACCOUNT")}"
-    container_name       = "${get_env("TG_AZURE_CONTAINER_NAME")}"
+    resource_group_name  = "${get_env("TF_VAR_resource_group_name")}"
+    storage_account_name = "${get_env("TF_VAR_storage_account_name")}"
+    container_name       = "${get_env("TF_VAR_container_name")}"
     key                  = "${path_relative_to_include()}/terraform.tfstate"
   }
   required_providers {

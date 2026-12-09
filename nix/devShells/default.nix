@@ -24,16 +24,15 @@
           ${pkgs.cowsay}/bin/cowsay "Working on project root directory: $ROOT_DIR"
           cd "$ROOT_DIR"
           export CLOUDFLARE_API_TOKEN=$(az keyvault secret show \
-            --vault-name "$AZURE_KEYVAULT_NAME" \
+            --vault-name "$TF_VAR_keyvault_name" \
             --name "CLOUDFLARE-API-TOKEN" \
             --query value -o tsv 2>/dev/null)
         '';
-        # envs for terragrunt backend
-        TG_AZURE_RESOURCE_GROUP = "rg-kayeralleta-ae";
-        TG_AZURE_STORAGE_ACCOUNT = "kayeralleta";
-        TG_AZURE_CONTAINER_NAME = "terragrunt";
-        # env for azure-cli
-        AZURE_KEYVAULT_NAME = "kv-kayeralleta-ae";
+        # shared by terragrunt (root.hcl backend) and tf/bootstrap
+        TF_VAR_resource_group_name = "rg-kayeralleta-ae";
+        TF_VAR_storage_account_name = "kayeralleta";
+        TF_VAR_container_name = "terragrunt";
+        TF_VAR_keyvault_name = "kv-kayeralleta-ae";
       };
     };
 }

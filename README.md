@@ -8,7 +8,7 @@
 * Set Cloudflare API Key in Azure Vault
   ```
   az keyvault secret set \
-    --vault-name $AZURE_KEYVAULT_NAME \
+    --vault-name $TF_VAR_keyvault_name \
     --name CLOUDFLARE-API-TOKEN \
     --value "<REDACTED>"
   ```
