@@ -35,7 +35,7 @@ inputs = {
     }]
     "ralleta.com.au" = [{
       selector = "google"
-      value    = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsBM1TW++YU4phhFzvKs1W8XwHzF7Vm4BzuE9Rruq4UYRA3TyymS20B9nhrN0jjITHG/sTw1SxViIyTAfeXg1PPOjG6GWeIx2JFlPsN2oL/HW5r9miNPUS/qbF0RAfaddOoyxvSmGZxRJ5GkyzGF2NF7fwNi7iliKeldUD/l7quf/+e0l+kN0yuIBagY0wuXuMMvuBTmw0ZZJFWHgtaXWaq3AjcWCEju+WzLKeiF0k5gzTSzttXyMO10hrL0gmnhEFxOkiMhn81bpYx/U7uaa+zxJZ126HQ+ojzPHs1LcW9KVNxdrjqmTGC59ocI0WQ2TxGTNwz8SlAcems/M41c+vwIDAQAB"
+      value    = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0U0VGG9uZWyRCbfLmREMZgbiqcKUg/Wq3J5h7fCCONGhgXS3BwYbvhvxoZ8LWVVeNnwS3E6sNGzFuzCEXbel0ZENzFW9EWVWlHsF0U3iIVt60C31mVz6XShFYfospSte1M+FNWn8Hf5rDf++t4I6+fxsRwcgtsPrPl7S0Eqktrd3roVtyBomH3NFraRHArNyM9YQyK58hGFruY7dG5JUUUws7iI3jC5hQxtEkKAKkpcf9LFqQPCQHYfpXclGXHkjvCuIu5qEgyWKnF3SJoKvQAt1oZFt5/AdmME3jiCshz7BTNdq1fPjsQlJQcEUoEY6b1HRr5ZIZrxeTMMJMu1mNQIDAQAB"
     }]
   }
 }
