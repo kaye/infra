@@ -19,7 +19,6 @@ inputs = {
   ]
   spf_includes = ["_spf.google.com"]
 
-  # DKIM per domain -- generate a key for each in Google Admin.
   dkim_records = {
     "sketchrow.com" = [{
       selector = "google"

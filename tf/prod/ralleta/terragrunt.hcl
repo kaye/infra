@@ -15,15 +15,10 @@ inputs = {
   redirect_domains       = ["ralleta.com.au", "ralleta.au"]
 
   mx_records = [
-    { priority = 1, content = "aspmx.l.google.com" },
-    { priority = 5, content = "alt1.aspmx.l.google.com" },
-    { priority = 5, content = "alt2.aspmx.l.google.com" },
-    { priority = 10, content = "alt3.aspmx.l.google.com" },
-    { priority = 10, content = "alt4.aspmx.l.google.com" },
+    { priority = 1, content = "smtp.google.com" },
   ]
   spf_includes = ["_spf.google.com"]
 
-  # DKIM per domain -- generate a key for each in Google Admin.
   dkim_records = {
     "ralleta.com" = [{
       selector = "google"
@@ -31,7 +26,7 @@ inputs = {
     }]
     "ralleta.au" = [{
       selector = "google"
-      value    = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArnKM9RrDwJ17KplHXB6LCCsuqGHtnYwH9Za/jalC3Rv7vxdcV+vrJfwEZ5/R36yVjxAr8QKDxlLv1pbKo0gOkGHMN3nL3Oyt36btrZFHzUmgOB9JlZzQfJyYT1aMr2hJEvWF6hTHrx4/hrya4BuaPt9nnG0BSkKkxbKppWaOghmoEMdTL8B7NoA2cuhHtUqDMWCGO7iwXyXW5qggzznrafQHtRGp0MIu28YjWsvFEd/kWb99Bspim4hB1oFpP1XmBvQWGN+h9B2pJ2fbLClR/w+/Aux0bquwPomdGzmkf/gYBesI9ggI84DHEywZZQP562+OjHe8mJwsylzvY+z5FQIDAQAB"
+      value    = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1QP9+VNFWvGaj0ciLT4N0unJ5kczu7zHAavpFIJmEmjrB6vKLcU/GmFpWMdcSeyYhvjTfGs5WqsHcVARI7Et5hK00D/WZubNq9qyoiRtW1UP10+4G1TnAw4P4iVyZUvBttbZnUy0svQiVSddWV+w+MZUTmo16ZXlow5ql8bbQcE8hMDhewp+lHurBgXDr63mdGmDAHP4hROOX3E3DJ/yu1hwvADpoJZMpK/y1XZpf+cjdM2SlEv6K89z7HLzJS6PfDlyuc+VKsrqtvhMHR8LuMs4IXs9tJILLSWNpZv5T1FXWRgulq9bNNj2tVyHGQHn77jXmAAIes2dnStDOXInJwIDAQAB"
     }]
     "ralleta.com.au" = [{
       selector = "google"
