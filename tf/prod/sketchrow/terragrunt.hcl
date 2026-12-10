@@ -8,11 +8,10 @@ terraform {
 
 inputs = {
   primary_domain = "sketchrow.com"
-  primary_record_values = [
-    "127.0.0.1"
-  ]
-  primary_record_proxied = false
-  redirect_domains       = ["sketchrow.com.au"]
+  # Apex is served by the sketchrow.com Worker custom domain (dawn-snow-c744),
+  # which manages its own DNS record.
+  primary_record_values = []
+  redirect_domains      = ["sketchrow.com.au"]
 
   mx_records = [
     { priority = 1, content = "smtp.google.com" },
