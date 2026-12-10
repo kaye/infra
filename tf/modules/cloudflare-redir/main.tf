@@ -98,3 +98,40 @@ resource "cloudflare_ruleset" "redirect" {
 
   depends_on = [cloudflare_record.redirect_cname]
 }
+
+# www.<primary> -> <primary>
+resource "cloudflare_record" "primary_www" {
+  count           = var.redirect_primary_www ? 1 : 0
+  allow_overwrite = true
+  zone_id         = data.cloudflare_zone.this[var.primary_domain].id
+  name            = "www"
+  type            = "CNAME"
+  content         = var.primary_domain
+  ttl             = 1
+  proxied         = true
+}
+
+resource "cloudflare_ruleset" "primary_www" {
+  count   = var.redirect_primary_www ? 1 : 0
+  zone_id = data.cloudflare_zone.this[var.primary_domain].id
+  name    = "Redirect www to ${var.primary_domain}"
+  kind    = "zone"
+  phase   = "http_request_dynamic_redirect"
+
+  rules {
+    ref        = "redirect_www_to_apex"
+    expression = "(http.host eq \"www.${var.primary_domain}\")"
+    action     = "redirect"
+    action_parameters {
+      from_value {
+        status_code = var.redirect_status_code
+        target_url {
+          expression = "concat(\"https://${var.primary_domain}\", http.request.uri.path)"
+        }
+        preserve_query_string = true
+      }
+    }
+  }
+
+  depends_on = [cloudflare_record.primary_www]
+}

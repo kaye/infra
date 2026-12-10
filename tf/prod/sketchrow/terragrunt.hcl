@@ -12,6 +12,7 @@ inputs = {
   # which manages its own DNS record.
   primary_record_values = []
   redirect_domains      = ["sketchrow.com.au"]
+  redirect_primary_www  = true
 
   mx_records = [
     { priority = 1, content = "smtp.google.com" },

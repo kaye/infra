@@ -53,3 +53,9 @@ variable "dkim_records" {
     error_message = "dkim_records keys must be var.primary_domain or one of var.redirect_domains."
   }
 }
+
+variable "redirect_primary_www" {
+  description = "Create a proxied www CNAME on the primary domain and redirect www.<primary> to the apex."
+  type        = bool
+  default     = false
+}
